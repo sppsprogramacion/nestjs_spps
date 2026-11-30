@@ -25,7 +25,7 @@ export class DomiciliosInternoController {
 
 
   @Get()
-  @Auth()
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
   findAll(
     @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
     
@@ -33,7 +33,7 @@ export class DomiciliosInternoController {
     return this.domiciliosInternoService.findAll();
   }
 
-  //BUSCAR  XID CIUDADANO
+  //BUSCAR  XID INTERNO
   @Get('buscar-xinterno')  
   @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
   async findXInterno(
@@ -47,7 +47,7 @@ export class DomiciliosInternoController {
 
 
   @Get(':id')
-  @Auth()  
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)  
   findOne(
     @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
     @Param('id') id: string
@@ -57,7 +57,7 @@ export class DomiciliosInternoController {
 
   //ANULAR TRASLADO
   @Put('anular')
-  @Auth()
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
   updateAnular(
     @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
     @Query('id_domicilio', ParseIntPipe) id_domicilio: string ,

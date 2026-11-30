@@ -60,7 +60,7 @@ export class DomiciliosInternoService {
   async findXInterno(id_interno: number) {    
     //const respuesta = await this.usuariosCentroRepository.findOneBy({id_usuario_centro: id});
     
-      const prohibiciiones = await this.domicilioInternoRepository.find(
+      const domiciolios = await this.domicilioInternoRepository.find(
         {        
           where: {
             interno_id: id_interno,
@@ -72,7 +72,7 @@ export class DomiciliosInternoService {
         }
       );   
           
-      return prohibiciiones;
+      return domiciolios;
     
   }
   //FIN BUSCAR  XCIUDADANO..................................................................
@@ -125,8 +125,8 @@ export class DomiciliosInternoService {
         throw new NotFoundException("No se puede anular un domicilio eliminado.");
   
       //verificar si el domicilio esta vigente
-      if(dataDomicilioActual.vigente) 
-        throw new NotFoundException("No se puede anular el domicilio que se encuentra vigente.");
+      // if(dataDomicilioActual.vigente) 
+      //   throw new NotFoundException("No se puede anular el domicilio que se encuentra vigente.");
       
       //actualiza la prohibicion para anular
       let fecha_actual: any = new Date().toISOString().split('T')[0];    

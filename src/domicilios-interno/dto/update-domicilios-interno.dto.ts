@@ -1,6 +1,6 @@
 import { PartialType } from '@nestjs/mapped-types';
 import { CreateDomiciliosInternoDto } from './create-domicilios-interno.dto';
-import { IsInt, Length } from 'class-validator';
+import { IsBoolean, IsInt, Length } from 'class-validator';
 
 export class UpdateDomiciliosInternoDto {
 
@@ -38,6 +38,7 @@ export class UpdateDomiciliosInternoDto {
     @Length(1,10,{message: "zona_residencia_id debe tener entre $constraint1 y $constraint2 caracteres."})
     zona_residencia_id: string
 
+    @IsBoolean({message: "vigente debe ser verdadero o falso"})
     vigente: boolean;
 
     is_eliminado: boolean;
