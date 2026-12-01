@@ -16,6 +16,9 @@ import { HistorialProcesal } from 'src/historial-procesal/entities/historial-pro
 import { UpdateEgresoDto } from 'src/registro-diario/dto/update-egreso.dto';
 import { UpdateEgresoInternoDto } from './dto/update-egreso-interno.dto';
 import { Interno } from 'src/internos/entities/interno.entity';
+import { Trimestre } from 'src/trimestres/entities/trimestre.entity';
+import { Conducta } from 'src/conducta/entities/conducta.entity';
+import { Concepto } from '../concepto/entities/concepto.entity';
 
 @Injectable()
 export class IngresosInternoService {
@@ -592,9 +595,25 @@ export class IngresosInternoService {
                 
                 
         // seteo historial
+        const trimestre = await manager.findOne(Trimestre, {
+          where: { id_trimestre: dataIngresoRequest.trimestre_id }
+        });
+
+        const conducta = await manager.findOne(Conducta, {
+          where: { id_conducta: dataIngresoRequest.conducta_id }
+        });
+
+        const concepto = await manager.findOne(Concepto, {
+          where: { id_concepto: dataIngresoRequest.concepto_id }
+        });
+        
+        let detalleConductaConcepto = "Trimestre: " + trimestre.trimestre 
+          + ", Conducta: " + conducta.conducta + ", Concepto: " + concepto.concepto;
+
         dataHistorialRequest.ingreso_interno_id = idIngreso;
         dataHistorialRequest.tipo_historial_procesal_id = 1;   
-        dataHistorialRequest.motivo = "CONDUCTA/CONCEPTO";     
+        dataHistorialRequest.motivo = "CONDUCTA/CONCEPTO"; 
+        dataHistorialRequest.detalle = detalleConductaConcepto;   
         dataHistorialRequest.fecha_carga = fecha_actual;
         dataHistorialRequest.organismo_id = usuario.organismo_id;
         dataHistorialRequest.usuario_id = usuario.id_usuario;

@@ -158,6 +158,20 @@ export class InternosController {
   }
   //FIN BUSCAR LISTA X PRONTUARIO...........................................
   
+  //BUSCAR LISTA X UNIDAD
+  @Get('buscarlista-xunidad')  
+  @Auth()
+  async findListaXUnidad(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+     
+  ) {    
+    
+        
+    let id_organismo = user.organismo_id;
+    return this.internosService.findListaXUnidad(id_organismo);
+  }
+  //FIN BUSCAR LISTA X UNIDAD...........................................
+
   //BUSCAR LISTA X APELLIDO
   @Get('buscarlista-xapellido')  
   @Auth()

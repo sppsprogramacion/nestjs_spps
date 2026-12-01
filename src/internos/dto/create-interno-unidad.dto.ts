@@ -109,6 +109,10 @@ export class CreateInternoUnidadDto {
     organismo_id: number;
     
     foto: string;     
+
+    fotoPI: string;
+    
+    fotoPD: string;
     
     fecha_carga: Date;
    
