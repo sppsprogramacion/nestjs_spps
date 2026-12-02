@@ -1,5 +1,5 @@
 import { Transform } from "class-transformer";
-import { IsDateString, IsInt, IsOptional, Length } from "class-validator";
+import { IsBoolean, IsDateString, IsInt, IsOptional, Length } from "class-validator";
 
 export class CreateCausaDto {
 
@@ -62,6 +62,9 @@ export class CreateCausaDto {
     @IsOptional()
     @Length(1,200,{message: "abogado debe tener entre $constraint1 y $constraint2 caracteres."})
     abogado: string;
+
+    @IsBoolean({message: "es_principal debe ser verdadero o falso"})
+    es_principal: boolean;
 
     vigente: boolean;
 

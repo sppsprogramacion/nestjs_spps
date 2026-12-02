@@ -121,13 +121,25 @@ export class InternosService {
       .createQueryBuilder('interno')
       .select(['interno.id_interno', 'interno.apellido', 'interno.nombre', 'interno.prontuario', 'interno.num_alc_1', 'interno.num_alc_2', 'interno.num_alc_3']) // Campos específicos
       .leftJoinAndSelect('interno.sexo', 'sexo') // Relación
-      .leftJoin('interno.ingresos', 'ingresos')
+      .leftJoinAndSelect('interno.ingresos', 'ingresos')
+      .innerJoinAndSelect('ingresos.estado_procesal', 'estado_procesal')
+      .innerJoinAndSelect('ingresos.jurisdiccion', 'jurisdiccion')
+      .innerJoinAndSelect('ingresos.reingreso', 'reingreso')
+      .innerJoinAndSelect('ingresos.tipo_defensor', 'tipo_defensor')
+      .innerJoinAndSelect('ingresos.situacion_provisoria', 'situacion_provisoria')
+      .leftJoinAndSelect('ingresos.causas', 'causas')
+      .leftJoinAndSelect('causas.prision_reclusion', 'prision_reclusion')
+      .leftJoinAndSelect('causas.tipo_delito', 'tipo_delito')
+      .leftJoinAndSelect('causas.estado_procesal', 'estado_procesal_causa')
+      .leftJoinAndSelect('causas.jurisdiccion', 'jurisdiccion_causa')
+      .leftJoinAndSelect('causas.juzgado', 'juzgado')
+      .leftJoinAndSelect('causas.reincidencia', 'reincidencia')
       .where('ingresos.organismo_alojamiento_id = :idOrg', {idOrg: id_organismox})
       .andWhere('ingresos.esta_liberado = :liberado', { liberado: false })
-      //.andWhere('interno.organismo_id = :id_organismo', {id_organismo: id_organismox})
       .orderBy('interno.apellido', 'ASC')
       .addOrderBy('interno.nombre', 'ASC') // 2º criterio
       .getMany();
+
   }
   //FIN BUSCAR LISTA POR UNIDAD....................................
 

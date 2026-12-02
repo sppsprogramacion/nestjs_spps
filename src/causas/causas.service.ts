@@ -3,7 +3,7 @@ import { CreateCausaDto } from './dto/create-causa.dto';
 import { UpdateCausaDto } from './dto/update-causa.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Causa } from './entities/causa.entity';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { Usuario } from 'src/usuario/entities/usuario.entity';
 import { IngresosInternoService } from 'src/ingresos-interno/ingresos-interno.service';
 import { UpdateEstablecerCondenaDto } from './dto/update-establecer-condena.dto';
@@ -13,6 +13,8 @@ import { UpdateQuitarCondenaDto } from './dto/update-quitar-condena.dto';
 export class CausasService {
 
   constructor(
+    private dataSource: DataSource,
+    
     @InjectRepository(Causa)
     private readonly causaRepository: Repository<Causa>,
     @Inject(forwardRef(() => IngresosInternoService))
@@ -40,17 +42,50 @@ export class CausasService {
     if(ingresoInterno.organismo_alojamiento_id != usuario.organismo_id) 
       throw new NotFoundException("El interno no se encuentra alojado en la unidad del usuario");
     
-    //guardar causa
-    try {
-      
-      const nuevo = await this.causaRepository.create(data);
-      let respuesta = await this.causaRepository.save(nuevo);
-      
-      return respuesta;
-    }catch (error) {
-      
-      this.handleDBErrors(error);  
-    }     
+    try{
+      return await this.dataSource.transaction(async manager => {
+        
+          const causaManagerRepository = manager.getRepository(Causa);
+  
+                        
+          // -----------------------------------
+          // ESTABLECER LAS OTRAS CAUSAS COMO NO PRINCIPALES
+          // -----------------------------------
+          if(data.es_principal ){
+
+            const resultado = await causaManagerRepository.update(
+                { ingreso_interno_id: data.ingreso_interno_id },
+                { es_principal: false }
+            );
+              
+            // if (resultado.affected !== 1) {
+            //   throw new NotFoundException("No se puede continuar con la creacion de la causa. No se pudo cambiar el estado principal de causas anteriores");
+            // }
+
+          }
+            
+  
+          // -----------------------------------
+          // GUARDAR CAUSA
+          // -----------------------------------
+          const nuevaCausa = causaManagerRepository.create(data);
+  
+          const causaGuardada = await causaManagerRepository.save(nuevaCausa); 
+
+          // -----------------------------------
+          // RESPUESTA
+          // -----------------------------------
+          return causaGuardada;
+
+      });
+    } catch (error) {
+
+      this.handleDBErrors(error);
+      throw error;
+
+    }
+
+    
   }
   //FIN NUEVO........................................
 
@@ -198,53 +233,64 @@ export class CausasService {
   //FIN ESTABLECER CONDENA..............................................................
 
   async update(id: number, dataUpdate: UpdateCausaDto, usuario:Usuario) {
-      //et dataBitacora: CreateBitacoraProhibicionesVisitaDto = new CreateBitacoraProhibicionesVisitaDto;
-          
-      //separar detalle_motivo 
-      //const { detalle_motivo, ...nuevaData } = data;
+      
       
       try{
-        //buscar causa antes de modificar
-        let dataCausa = await this.findOneControl(id);
         
-        //verificar si el organismo de alojamiento corresponde al organismo del usuario
-        if(dataCausa.ingreso_interno.organismo_alojamiento_id != usuario.organismo_id) 
-          throw new NotFoundException("No tiene acceso a modificar la causa. Solo lo puede hacer el organismo donde esta alojado el interno..");
+        return await this.dataSource.transaction(async manager => {
         
-        //verificar si la causa esta eliminado, solo se modifican causas vigentes
-        if(dataCausa.eliminado) 
-          throw new NotFoundException("No se puede modificar una causa eliminada.");
-  
-        //verificar si la prohibicion esta vigente, solo se modifican prohibiciones vigentes
-        if(!dataCausa.vigente) 
-          throw new NotFoundException("No se puede modificar una causa que no este vigente");
-      
-  
-        //preparar datos para la bitacora      
-        let fecha_actual: any = new Date().toISOString().split('T')[0];        
-        // dataBitacora.prohibicion_visita_id = dataProhibicion.id_prohibicion_visita;
-        // dataBitacora.disposicion = dataProhibicion.disposicion;
-        // dataBitacora.detalle = dataProhibicion.detalle;
-        // dataBitacora.fecha_inicio = dataProhibicion.fecha_inicio;
-        // dataBitacora.fecha_fin = dataProhibicion.fecha_fin;
-        // dataBitacora.vigente = dataProhibicion.vigente;
-        // dataBitacora.anulado = dataProhibicion.anulado;
-        // dataBitacora.motivo = "MODIFICACION PROHIBICION";
-        // dataBitacora.detalle_motivo = detalle_motivo;
-  
-        // dataBitacora.organismo_id = usuario.organismo_id;
-        // dataBitacora.usuario_id = usuario.id_usuario;
-        // dataBitacora.fecha_cambio = fecha_actual;
-  
-        //actualiza la prohibicion
-        const respuesta = await this.causaRepository.update(id, dataUpdate);
-  
-        //guardar bitacora de prohibicion
-        // if((await respuesta).affected == 1){
-                  
-        //   await this.bitacoraProhibicionesVisitaService.create(dataBitacora);
-        // } 
-        return respuesta;
+          const causaManagerRepository = manager.getRepository(Causa);
+          
+          //buscar causa antes de modificar
+          let dataCausa =  await this.causaRepository
+            .createQueryBuilder('c')
+            .leftJoinAndSelect('c.ingreso_interno', 'ingreso')
+            .leftJoinAndSelect('c.estado_procesal', 'ep')
+            .where('c.id_causa = :id', { id: id })
+            .andWhere('c.eliminado = false')
+            .orderBy('c.id_causa', 'ASC')
+            .getOne();
+          
+
+          //verificar si el organismo de alojamiento corresponde al organismo del usuario
+          if(dataCausa.ingreso_interno.organismo_alojamiento_id != usuario.organismo_id) 
+            throw new NotFoundException("No tiene acceso a modificar la causa. Solo lo puede hacer el organismo donde esta alojado el interno..");
+          
+          //verificar si la causa esta eliminado, solo se modifican causas vigentes
+          if(dataCausa.eliminado) 
+            throw new NotFoundException("No se puede modificar una causa eliminada.");
+    
+          //verificar si la prohibicion esta vigente, solo se modifican prohibiciones vigentes
+          if(!dataCausa.vigente) 
+            throw new NotFoundException("No se puede modificar una causa que no este vigente");
+                        
+          // -----------------------------------
+          // ESTABLECER LAS OTRAS CAUSAS COMO NO PRINCIPALES
+          // -----------------------------------
+          if(dataUpdate.es_principal == true && dataCausa.es_principal == false){
+
+            const resultado = await causaManagerRepository.update(
+                { ingreso_interno_id: dataUpdate.ingreso_interno_id },
+                { es_principal: false }
+            );
+              
+            // if (resultado.affected !== 1) {
+            //   throw new NotFoundException("No se puede continuar con la creacion de la causa. No se pudo cambiar el estado principal de causas anteriores");
+            //}
+          }
+              
+          // -----------------------------------
+          // GUARDAR MODIFICACION DE LA CAUSA
+          // -----------------------------------
+          const resultadoModificacionCausa = await causaManagerRepository.update(id, dataUpdate);
+
+          // -----------------------------------
+          // RESPUESTA
+          // -----------------------------------
+          return resultadoModificacionCausa;
+
+        });
+        
       }
       catch(error){
         

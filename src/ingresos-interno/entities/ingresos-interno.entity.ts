@@ -1,3 +1,4 @@
+import { Causa } from "src/causas/entities/causa.entity";
 import { Concepto } from "src/concepto/entities/concepto.entity";
 import { Conducta } from "src/conducta/entities/conducta.entity";
 import { EstadoProcesal } from "src/estado-procesal/entities/estado-procesal.entity";
@@ -15,7 +16,7 @@ import { SituacionProvisoria } from "src/situacion-provisoria/entities/situacion
 import { TipoDefensor } from "src/tipos-defensor/entities/tipos-defensor.entity";
 import { Trimestre } from "src/trimestres/entities/trimestre.entity";
 import { Usuario } from "src/usuario/entities/usuario.entity";
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity('ingresos_interno')
 export class IngresoInterno {
@@ -475,4 +476,9 @@ export class IngresoInterno {
         default: false
     })
     eliminado: boolean;
+
+    //RELACIONES 
+    @OneToMany(() => Causa, causa => causa.ingreso_interno)
+    causas: Causa[];
+    
 }

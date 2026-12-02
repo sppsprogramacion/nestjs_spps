@@ -284,6 +284,12 @@ export class Causa {
     agoto_condena: boolean;
 
     @Column({
+        type: "boolean",
+        default: false
+    })
+    es_principal: boolean;
+
+    @Column({
         type: 'date',
         nullable: false        
     })
