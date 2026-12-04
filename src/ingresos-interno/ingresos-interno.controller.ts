@@ -49,6 +49,18 @@ export class IngresosInternoController {
   }
   //FIN BUSCAR  XID INTERNO....................................................
 
+  //BUSCAR  XID ORGANISMO
+  @Get('lista-xorganismo')  
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  async findXOrganismo(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+        
+  ) {    
+    
+    return this.ingresosInternoService.findListaXOrganismo(user.organismo_id);
+  }
+  //FIN BUSCAR  XID ORGANISMO....................................................
+
   //CONTAR POR ORGANISMO
   @Get('contaringresos-xorganismo')  
   @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)

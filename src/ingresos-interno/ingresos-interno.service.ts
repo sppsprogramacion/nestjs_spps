@@ -164,20 +164,51 @@ export class IngresosInternoService {
   //FIN BUSCAR  XINTERNO..................................................................
 
   //BUSCAR  XORGANISMO
-  async findXOrganismo(id_organismox: number) {    
+  async findListaXOrganismo(id_organismox: number) {    
     
-      const prohibiciiones = await this.ingresossInternoRepository.find(
-        {        
-          where: {
-            organismo_alojamiento_id: id_organismox
-          },
-          order:{
-            id_ingreso_interno: "DESC"
-          }
-        }
-      );   
+      return await this.dataSource.transaction(async manager => {
+
+          const ingresoInternoManagerRepository = manager.getRepository(IngresoInterno);
+
+          const listaIngresoInterno = await ingresoInternoManagerRepository
+              .createQueryBuilder('ingresos')                   
+              //DATOS DE INTERNO
+              .leftJoinAndSelect('ingresos.interno', 'interno')  
+              .leftJoinAndSelect('interno.sexo', 'sexo') // Relación
+              //DATOS DE INGRESO
+              .innerJoinAndSelect('ingresos.estado_procesal', 'estado_procesal')
+              .innerJoinAndSelect('ingresos.jurisdiccion', 'jurisdiccion')
+              .innerJoinAndSelect('ingresos.reingreso', 'reingreso')
+              .innerJoinAndSelect('ingresos.tipo_defensor', 'tipo_defensor')
+              .innerJoinAndSelect('ingresos.situacion_provisoria', 'situacion_provisoria')
+              .leftJoinAndSelect(
+                'ingresos.causas', 'causas',
+                `
+                  causas.es_principal = :esPrincipal
+                  AND causas.eliminado = :esEliminado
+                  `,
+                  {
+                      esPrincipal: true,
+                      esEliminado: false
+                  }
+              )
+              .leftJoinAndSelect('causas.prision_reclusion', 'prision_reclusion')
+              .leftJoinAndSelect('causas.tipo_delito', 'tipo_delito')
+              .leftJoinAndSelect('causas.estado_procesal', 'estado_procesal_causa')
+              .leftJoinAndSelect('causas.jurisdiccion', 'jurisdiccion_causa')
+              .leftJoinAndSelect('causas.juzgado', 'juzgado')
+              .leftJoinAndSelect('causas.reincidencia', 'reincidencia')                
+              .where('ingresos.organismo_alojamiento_id = :idOrganismo', { idOrganismo: id_organismox})    
+              .andWhere('ingresos.esta_liberado = :estaLiberado', {
+                  estaLiberado: false
+              })    
+              .getMany();
+
+
+          return listaIngresoInterno;
+
+      });
           
-      return prohibiciiones;
   }
   //FIN BUSCAR  XORGANISMO..................................................................
 

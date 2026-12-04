@@ -47,10 +47,7 @@ export class EntradasSalidasService {
           const entradasSalidaRepository = manager.getRepository(EntradasSalida);
           const entradasSalidaCorrelativosRepository = manager.getRepository(EntradaSalidaCorrelativo);
           const ingresoInternoRepository = manager.getRepository(IngresoInterno);
-          const internoRepository = manager.getRepository(Interno);
-          const menoresACargoRepository = manager.getRepository(MenorACargo);
-          const prohibicionVisitaRepository = manager.getRepository(ProhibicionVisita);
-          const visitaInternoRepository = manager.getRepository(VisitaInterno);
+          
   
           // -----------------------------------
           // 1 . VALIDAR INTERNO 

@@ -57,11 +57,7 @@ export class CausasService {
                 { ingreso_interno_id: data.ingreso_interno_id },
                 { es_principal: false }
             );
-              
-            // if (resultado.affected !== 1) {
-            //   throw new NotFoundException("No se puede continuar con la creacion de la causa. No se pudo cambiar el estado principal de causas anteriores");
-            // }
-
+            
           }
             
   
@@ -270,13 +266,10 @@ export class CausasService {
           if(dataUpdate.es_principal == true && dataCausa.es_principal == false){
 
             const resultado = await causaManagerRepository.update(
-                { ingreso_interno_id: dataUpdate.ingreso_interno_id },
+                { ingreso_interno_id: dataCausa.ingreso_interno_id },
                 { es_principal: false }
             );
               
-            // if (resultado.affected !== 1) {
-            //   throw new NotFoundException("No se puede continuar con la creacion de la causa. No se pudo cambiar el estado principal de causas anteriores");
-            //}
           }
               
           // -----------------------------------
