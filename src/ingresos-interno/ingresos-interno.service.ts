@@ -197,11 +197,14 @@ export class IngresosInternoService {
               .leftJoinAndSelect('causas.estado_procesal', 'estado_procesal_causa')
               .leftJoinAndSelect('causas.jurisdiccion', 'jurisdiccion_causa')
               .leftJoinAndSelect('causas.juzgado', 'juzgado')
-              .leftJoinAndSelect('causas.reincidencia', 'reincidencia')                
+              .leftJoinAndSelect('causas.reincidencia', 'reincidencia')   
+              .leftJoinAndSelect('causas.tipo_defensor', 'tipo_defensor_causa')             
               .where('ingresos.organismo_alojamiento_id = :idOrganismo', { idOrganismo: id_organismox})    
               .andWhere('ingresos.esta_liberado = :estaLiberado', {
                   estaLiberado: false
               })    
+              .orderBy('interno.apellido', 'ASC')
+              .addOrderBy('interno.nombre', 'ASC') // 2º criterio
               .getMany();
 
 
