@@ -134,6 +134,8 @@ export class InternosService {
       .leftJoinAndSelect('causas.jurisdiccion', 'jurisdiccion_causa')
       .leftJoinAndSelect('causas.juzgado', 'juzgado')
       .leftJoinAndSelect('causas.reincidencia', 'reincidencia')
+      .leftJoinAndSelect('causas.tipo_defensor', 'tipo_defensor_causa')
+      .leftJoinAndSelect('causas.tribunal_condena', 'tribunal_condena')
       .where('ingresos.organismo_alojamiento_id = :idOrg', {idOrg: id_organismox})
       .andWhere('ingresos.esta_liberado = :liberado', { liberado: false })
       .orderBy('interno.apellido', 'ASC')
