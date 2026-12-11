@@ -217,6 +217,13 @@ export class IngresoInterno {
     })
     abogado: string;
 
+    @Column({
+        type:'varchar',
+        length: 50,
+        nullable: true
+    })
+    expediente_juicio: string;
+
     //PABELLON
     @Column({
         type: 'int',

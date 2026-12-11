@@ -1,5 +1,5 @@
 import { Transform } from "class-transformer";
-import { IsDateString, IsInt, IsOptional, Length } from "class-validator";
+import { IsDateString, IsInt, IsOptional, IsString, Length, MaxLength } from "class-validator";
 
 
 export class CreateIngresosInternoDto {
@@ -56,9 +56,9 @@ export class CreateIngresosInternoDto {
     @IsInt({message: "tipo_defensor_id debe ser un número entero."})
     tipo_defensor_id: number;
 
-    @Transform(({ value }) => value === '' ? undefined : value)
     @IsOptional()
-    @Length(1,200,{message: "abogado debe tener entre $constraint1 y $constraint2 caracteres."})
+    @IsString()
+    @MaxLength(200, {message: "abogado debe tener entre $constraint1 y $constraint2 caracteres."})
     abogado: string;
 
 
