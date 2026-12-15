@@ -420,41 +420,6 @@ export class InternosService {
             return internoActualizado;
         }
     );
-
-
-    //buscar ingreso del interno antes de modificar
-
-    const dataIngreso = await this.ingresossInternoRepository.findOne(
-      {        
-        where: {
-          interno_id: id_interno,
-          esta_liberado: false,
-          eliminado: false
-        }       
-      }
-    );   
-    
-    if (!dataIngreso) throw new NotFoundException("El interno no tiene un ingreso en el S.P.P.S.");
-    
-    //verificar si el organismo del ingreso corresponde al organismo del usuario
-    if(dataIngreso.organismo_alojamiento_id != usuario.organismo_id) 
-      throw new NotFoundException("No tiene acceso a modificar este interno. No coincide el organismo al que pertece el usuario con el organismo de alojamiento.");
-    
-    //verificar si el ingreso esta vigente, solo se modifican ingresos vigentes
-    if(dataIngreso.esta_liberado) 
-      throw new NotFoundException("No se puede modificar los datos. El interno esta liberado.");
-   
-    try{
-      const respuesta = await this.internoRepository.update(id_interno, updateDto);
-      if((await respuesta).affected == 0){
-        await this.findOne(id_interno);
-      } 
-      return respuesta;
-    }
-    catch(error){
-      
-      this.handleDBErrors(error); 
-    }   
     
   }
 

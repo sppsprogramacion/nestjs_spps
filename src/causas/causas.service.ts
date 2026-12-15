@@ -293,14 +293,14 @@ export class CausasService {
 
   
   //MANEJO DE ERRORES
-    private handleDBErrors(error: any): never {
-      if(error.code === "ER_DUP_ENTRY"){
-        throw new BadRequestException (error.sqlMessage);
-      }
-      
-      if(error.status == 404) throw new NotFoundException(error.response);
-    
-      throw new InternalServerErrorException (error.message);
+  private handleDBErrors(error: any): never {
+    if(error.code === "ER_DUP_ENTRY"){
+      throw new BadRequestException (error.sqlMessage);
     }
-    //FIN MANEJO DE ERRORES........................................
+    
+    if(error.status == 404) throw new NotFoundException(error.response);
+  
+    throw new InternalServerErrorException (error.message);
+  }
+  //FIN MANEJO DE ERRORES........................................
 }

@@ -1,4 +1,5 @@
 import { EstadoProcesal } from "src/estado-procesal/entities/estado-procesal.entity";
+import { ExpedientesIngreso } from "src/expedientes-ingreso/entities/expedientes-ingreso.entity";
 import { IngresoInterno } from "src/ingresos-interno/entities/ingresos-interno.entity";
 import { Jurisdiccion } from "src/jurisdiccion/entities/jurisdiccion.entity";
 import { Juzgado } from "src/juzgados/entities/juzgado.entity";
@@ -300,6 +301,22 @@ export class Causa {
         default: false
     })
     eliminado: boolean;
+
+    //EXPEDIENTE INGRESO
+    @Column({
+        type: 'int',
+        nullable: false,
+        default: 1
+    })
+    expediente_ingreso_id: number;
+
+    @ManyToOne(type => ExpedientesIngreso, {eager: true} )
+    @JoinColumn({
+        name: 'expediente_ingreso_id',
+        referencedColumnName: 'id_expediente_ingreso'
+    })
+    expediente_ingreso: ExpedientesIngreso;
+    //FIN EXPEDIENTE INGRESO
 
     //ORGANISMO CARGA
     @Column({
