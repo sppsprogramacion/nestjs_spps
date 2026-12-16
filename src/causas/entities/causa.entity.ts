@@ -305,8 +305,7 @@ export class Causa {
     //EXPEDIENTE INGRESO
     @Column({
         type: 'int',
-        nullable: false,
-        default: 1
+        nullable: true,
     })
     expediente_ingreso_id: number;
 

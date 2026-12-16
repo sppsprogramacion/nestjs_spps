@@ -45,6 +45,13 @@ export class ExpedientesIngreso {
     obs_expediente: string;
 
     @Column({
+        type: 'varchar',
+        length: 1500,
+        nullable: true
+    })
+    obs_historial_causa: string;
+
+    @Column({
         type: 'date',
         nullable: false        
     })

@@ -21,6 +21,7 @@ export class CreateExpedienteIngresoDto {
     @MaxLength(1500, {message: "obs_expediente debe tener $constraint1 caracteres."})
     obs_expediente: string;
        
+    obs_historial_causa: string;
     
     fecha_carga: Date;
 

@@ -1,21 +1,53 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Put, Query, ParseIntPipe } from '@nestjs/common';
+
 import { ExpedientesIngresoService } from './expedientes-ingreso.service';
-import { CreateExpedientesIngresoDto } from './dto/create-expedientes-ingreso.dto';
 import { UpdateExpedientesIngresoDto } from './dto/update-expedientes-ingreso.dto';
+import { Auth, GetUser } from 'src/auth/decorators';
+import { ValidRoles } from 'src/auth/interfaces';
+import { CreateCausaDto } from 'src/causas/dto/create-causa.dto';
+import { Usuario } from 'src/usuario/entities/usuario.entity';
+import { CreateExpedienteIngresoDto } from './dto/create-expedientes-ingreso.dto';
 
 @Controller('expedientes-ingreso')
 export class ExpedientesIngresoController {
   constructor(private readonly expedientesIngresoService: ExpedientesIngresoService) {}
 
   @Post()
-  create(@Body() createExpedientesIngresoDto: CreateExpedientesIngresoDto) {
-    return this.expedientesIngresoService.create(createExpedientesIngresoDto);
-  }
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  create(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Body() data: CreateExpedienteIngresoDto
+  ) {
+        
+    return this.expedientesIngresoService.create(data, user);
+  }  
 
-  @Get()
-  findAll() {
-    return this.expedientesIngresoService.findAll();
+  //AGREGAR CAUSA
+  @Put('agregar-causa')
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  updateAgregarCausa(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Query('id_expediente', ParseIntPipe) id_expediente: string ,
+    @Query('id_causa', ParseIntPipe) id_causa: string
+  ) {
+    
+    return this.expedientesIngresoService.agregarCausa(+id_expediente, +id_causa, user);
   }
+  //FIN AGREGAR CAUSA.................................
+  
+  //QUITAR CAUSA
+  @Put('agregar-causa')
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  updateQuitarCausa(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Query('id_expediente', ParseIntPipe) id_expediente: string ,
+    @Query('id_causa', ParseIntPipe) id_causa: string
+  ) {
+    
+    return this.expedientesIngresoService.agregarCausa(+id_expediente, +id_causa, user);
+  }
+  //FIN QUITAR CAUSA.................................
+  
 
   @Get(':id')
   findOne(@Param('id') id: string) {
