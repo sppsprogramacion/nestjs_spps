@@ -100,6 +100,7 @@ export class ExpedientesIngresoService {
 
   //aGREGAR CAUSA
   async agregarCausa(idExpediente: number, idCausa: number , usuario: Usuario) {
+    
     return await this.dataSource.transaction(
         async manager => {
 
