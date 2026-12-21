@@ -4,7 +4,7 @@ import { IsDateString, IsInt, IsOptional, IsString, Length, MaxLength } from "cl
 
 export class CreateExpedienteIngresoDto {
 
-    id_causa: number;
+    id_expediente_ejecucion: number;
         
     @IsInt({message: "ingreso_interno_id debe ser un número entero."})
     ingreso_interno_id: number;

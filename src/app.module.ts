@@ -86,6 +86,7 @@ import { RequisitosVisitaModule } from './requisitos-visita/requisitos-visita.mo
 import { ParentescosMenoresPrincipalesModule } from './parentescos_menores_principales/parentescos_menores_principales.module';
 import { BitacoraInternoModule } from './bitacora-interno/bitacora-interno.module';
 import { ExpedientesIngresoModule } from './expedientes-ingreso/expedientes-ingreso.module';
+import { ExpedientesEjecucionModule } from './expedientes-ejecucion/expedientes-ejecucion.module';
 
 
 @Module({
@@ -180,6 +181,7 @@ import { ExpedientesIngresoModule } from './expedientes-ingreso/expedientes-ingr
     ParentescosMenoresPrincipalesModule,
     BitacoraInternoModule,
     ExpedientesIngresoModule,
+    ExpedientesEjecucionModule,
   ],
   controllers: [AppController],
   providers: [AppService],

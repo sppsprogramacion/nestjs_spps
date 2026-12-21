@@ -26,7 +26,7 @@ export class ExpedientesIngresoService {
   //NUEVO
   async create(data: CreateExpedienteIngresoDto, usuario: Usuario): Promise<ExpedientesIngreso> {
     
-  let fecha_actual: any = new Date().toISOString().split('T')[0];               
+    let fecha_actual: any = new Date().toISOString().split('T')[0];               
     
     //cargar datos por defecto
     data.fecha_carga = fecha_actual;
@@ -158,7 +158,7 @@ export class ExpedientesIngresoService {
             //const internoActualizado = await causaManagerRepository.update(id_interno,updateDto);
             const causaActualizada = await causaManagerRepository.update(
                 { id_causa: idCausa },
-                { expediente_ingreso_id : idExpediente }
+                { expediente_ejecucion_id : idExpediente }
             );
 
             // ----------------------------------
@@ -265,7 +265,7 @@ export class ExpedientesIngresoService {
             //const internoActualizado = await causaManagerRepository.update(id_interno,updateDto);
             const causaActualizada = await causaManagerRepository.update(
                 { id_causa: idCausa },
-                { expediente_ingreso_id : null }
+                { expediente_ejecucion_id : null }
             );
 
             // ----------------------------------
