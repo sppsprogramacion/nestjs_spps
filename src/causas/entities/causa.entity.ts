@@ -1,6 +1,5 @@
 import { EstadoProcesal } from "src/estado-procesal/entities/estado-procesal.entity";
 import { ExpedientesEjecucion } from "src/expedientes-ejecucion/entities/expedientes-ejecucion.entity";
-import { ExpedientesIngreso } from "src/expedientes-ingreso/entities/expedientes-ingreso.entity";
 import { IngresoInterno } from "src/ingresos-interno/entities/ingresos-interno.entity";
 import { Jurisdiccion } from "src/jurisdiccion/entities/jurisdiccion.entity";
 import { Juzgado } from "src/juzgados/entities/juzgado.entity";
@@ -163,7 +162,7 @@ export class Causa {
 
     @Column({
         type: 'date',
-        nullable: false        
+        nullable: true        
     })
     fecha_ultima_detencion: Date;
 

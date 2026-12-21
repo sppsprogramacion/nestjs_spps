@@ -85,7 +85,6 @@ import { BiometriaVersionModule } from './biometria_version/biometria_version.mo
 import { RequisitosVisitaModule } from './requisitos-visita/requisitos-visita.module';
 import { ParentescosMenoresPrincipalesModule } from './parentescos_menores_principales/parentescos_menores_principales.module';
 import { BitacoraInternoModule } from './bitacora-interno/bitacora-interno.module';
-import { ExpedientesIngresoModule } from './expedientes-ingreso/expedientes-ingreso.module';
 import { ExpedientesEjecucionModule } from './expedientes-ejecucion/expedientes-ejecucion.module';
 
 
@@ -180,7 +179,6 @@ import { ExpedientesEjecucionModule } from './expedientes-ejecucion/expedientes-
     RequisitosVisitaModule,
     ParentescosMenoresPrincipalesModule,
     BitacoraInternoModule,
-    ExpedientesIngresoModule,
     ExpedientesEjecucionModule,
   ],
   controllers: [AppController],

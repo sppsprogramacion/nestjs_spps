@@ -1,34 +1,96 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Put, Query, ParseIntPipe, NotFoundException } from '@nestjs/common';
 import { ExpedientesEjecucionService } from './expedientes-ejecucion.service';
-import { CreateExpedientesEjecucionDto } from './dto/create-expedientes-ejecucion.dto';
 import { UpdateExpedientesEjecucionDto } from './dto/update-expedientes-ejecucion.dto';
+import { Auth, GetUser } from 'src/auth/decorators';
+import { ValidRoles } from 'src/auth/interfaces';
+import { Usuario } from 'src/usuario/entities/usuario.entity';
+import { CreateExpedienteEjecucionDto } from './dto/create-expedientes-ejecucion.dto';
 
 @Controller('expedientes-ejecucion')
 export class ExpedientesEjecucionController {
   constructor(private readonly expedientesEjecucionService: ExpedientesEjecucionService) {}
 
   @Post()
-  create(@Body() createExpedientesEjecucionDto: CreateExpedientesEjecucionDto) {
-    return this.expedientesEjecucionService.create(createExpedientesEjecucionDto);
-  }
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  create(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Body() data: CreateExpedienteEjecucionDto
+  ) {
+        
+    return this.expedientesEjecucionService.create(data, user);
+  }  
 
-  @Get()
-  findAll() {
-    return this.expedientesEjecucionService.findAll();
+  //BUSCAR  XID INGRESO
+  @Get('buscar-xingreso')  
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  async findXIngreso(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Query('id_ingreso', ParseIntPipe) id_ingreso: string
+    
+  ) {    
+    
+    return this.expedientesEjecucionService.findXIngreso(+id_ingreso);
   }
+  //FIN BUSCAR  XID INGRESO....................................................
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.expedientesEjecucionService.findOne(+id);
+  //BUSCAR  XID CAUSA
+    @Get('buscar-xexpediente')  
+    @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+    async findXCausa(
+      @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+      @Query('id_expediente', ParseIntPipe) id_expediente: string
+      
+    ) {    
+        
+      return this.expedientesEjecucionService.findOne(+id_expediente);
+    }
+    //FIN BUSCAR  XID CAUSA....................................................
+  
+    @Get(':id')
+    @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+    findOne(@Param('id') id: string) {
+      return this.expedientesEjecucionService.findOne(+id);
+    }
+  
+    //PARA RUTA NO DEFINIDA
+    @Get('*')
+    rutasNoDefinidas() {
+      throw new NotFoundException('No se encontró la ruta especificada. Verifique si la ruta es correcta');
+    }
+    //FIN PARA RUTA NO DEFINIDA...............................
+    
+
+  //AGREGAR CAUSA
+  @Put('agregar-causa')
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  updateAgregarCausa(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Query('id_expediente', ParseIntPipe) id_expediente: string ,
+    @Query('id_causa', ParseIntPipe) id_causa: string
+  ) {
+    
+    return this.expedientesEjecucionService.agregarCausa(+id_expediente, +id_causa, user);
   }
+  //FIN AGREGAR CAUSA.................................
+  
+  //QUITAR CAUSA
+  @Put('quitar-causa')
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  updateQuitarCausa(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Query('id_expediente', ParseIntPipe) id_expediente: string ,
+    @Query('id_causa', ParseIntPipe) id_causa: string
+  ) {
+    
+    return this.expedientesEjecucionService.agregarCausa(+id_expediente, +id_causa, user);
+  }
+  //FIN QUITAR CAUSA.................................
+
+  
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateExpedientesEjecucionDto: UpdateExpedientesEjecucionDto) {
     return this.expedientesEjecucionService.update(+id, updateExpedientesEjecucionDto);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.expedientesEjecucionService.remove(+id);
-  }
 }

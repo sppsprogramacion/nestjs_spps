@@ -6,7 +6,6 @@ import { Organismo } from "src/organismos/entities/organismo.entity";
 import { Usuario } from "src/usuario/entities/usuario.entity";
 import { Causa } from "src/causas/entities/causa.entity";
 
-
 @Entity('expedientes_ejecucion')
 export class ExpedientesEjecucion {
 
@@ -67,12 +66,6 @@ export class ExpedientesEjecucion {
     es_pena_unificada: boolean;
 
     @Column({
-        type: 'boolean',
-        default: false
-    })
-    tiene_computo: boolean;
-
-    @Column({
         type: 'int',
         nullable: false,
         default: 0
@@ -97,20 +90,13 @@ export class ExpedientesEjecucion {
         type: 'date',
         nullable: true
     })
-    fecha_vencimiento_pena: Date;
-
-    // CONTROL DE VIGENCIA Y UNIFICACIÓN ENTRE LEGAJOS
+    fecha_cumple_pena: Date;
+    
     @Column({
         type: 'boolean',
-        default: true
+        default: false
     })
-    vigente: boolean; // False si fue acumulado a otro legajo mayor o finalizado
-
-    @Column({
-        type: 'boolean',
-        default: true
-    })
-    es_principal: boolean; // True para el legajo que define el cómputo actual
+    pena_cumplida: boolean; // true si se cumplio la pena
 
     @Column({
         type: 'int',
@@ -132,6 +118,12 @@ export class ExpedientesEjecucion {
         nullable: true
     })
     obs_historial_causa: string;
+
+    @Column({
+        type: 'boolean',
+        default: true
+    })
+    es_principal: boolean; // True para el expediente que define el cómputo actual
 
     // AUDITORÍA
     @Column({
@@ -177,6 +169,7 @@ export class ExpedientesEjecucion {
         default: false
     })
     eliminado: boolean;
+
 
     // RELACIÓN INVERSA CON CAUSAS
     @OneToMany(() => Causa, causa => causa.expediente_ejecucion)

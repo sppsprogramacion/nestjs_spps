@@ -2,6 +2,7 @@ import { Causa } from "src/causas/entities/causa.entity";
 import { Concepto } from "src/concepto/entities/concepto.entity";
 import { Conducta } from "src/conducta/entities/conducta.entity";
 import { EstadoProcesal } from "src/estado-procesal/entities/estado-procesal.entity";
+import { ExpedientesEjecucion } from "src/expedientes-ejecucion/entities/expedientes-ejecucion.entity";
 import { Fase } from "src/fases/entities/fase.entity";
 import { Interno } from "src/internos/entities/interno.entity";
 import { Jurisdiccion } from "src/jurisdiccion/entities/jurisdiccion.entity";
@@ -487,5 +488,8 @@ export class IngresoInterno {
     //RELACIONES 
     @OneToMany(() => Causa, causa => causa.ingreso_interno)
     causas: Causa[];
+
+    @OneToMany(() => ExpedientesEjecucion, expediente => expediente.ingreso_interno)
+    expedientes_ejecucion: ExpedientesEjecucion[];
     
 }
