@@ -191,7 +191,7 @@ export class IngresoInterno {
     @Column({
         type:'varchar',
         length: 50,
-        nullable: false
+        nullable: true
     })
     prontuario_policial: string;
 

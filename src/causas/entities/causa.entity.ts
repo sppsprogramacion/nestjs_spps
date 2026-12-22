@@ -60,7 +60,28 @@ export class Causa {
         length: 50,
         nullable: true
     })
-    expediente: string;
+    expediente: string; //NUMERO GAR
+
+    @Column({
+        type:'varchar',
+        length: 50,
+        nullable: true
+    })
+    numero_juicio: string;
+
+    @Column({
+        type:'varchar',
+        length: 50,
+        nullable: true
+    })
+    numero_impugnacion: string;
+
+    @Column({
+        type:'varchar',
+        length: 50,
+        nullable: true
+    })
+    numero_juvenil: string;
 
     //TIPO DELITO
     @Column({
@@ -143,6 +164,13 @@ export class Causa {
     })
     otro_juzgado: Juzgado;
     //FIN OTRO JUZGADO    
+
+    @Column({
+        type:'varchar',
+        length: 1500,
+        nullable: true
+    })
+    detalle_juzgado: string;
 
     //REINCIDENCIA
     @Column({

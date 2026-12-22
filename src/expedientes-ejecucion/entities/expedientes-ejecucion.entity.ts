@@ -6,6 +6,7 @@ import { Organismo } from "src/organismos/entities/organismo.entity";
 import { Usuario } from "src/usuario/entities/usuario.entity";
 import { Causa } from "src/causas/entities/causa.entity";
 
+
 @Entity('expedientes_ejecucion')
 export class ExpedientesEjecucion {
 
@@ -64,7 +65,7 @@ export class ExpedientesEjecucion {
         default: false
     })
     es_pena_unificada: boolean;
-
+    
     @Column({
         type: 'int',
         nullable: false,
@@ -91,18 +92,32 @@ export class ExpedientesEjecucion {
         nullable: true
     })
     fecha_cumple_pena: Date;
-    
+
+    // CONTROL DE VIGENCIA Y UNIFICACIÓN ENTRE LEGAJOS
     @Column({
         type: 'boolean',
-        default: false
+        default: true
     })
-    pena_cumplida: boolean; // true si se cumplio la pena
+    vigente: boolean; // False si fue acumulado a otro legajo mayor o finalizado
+
+    @Column({
+        type: 'boolean',
+        default: true
+    })
+    es_principal: boolean; // True para el legajo que define el cómputo actual
 
     @Column({
         type: 'int',
         nullable: true
     })
-    legajo_destino_id: number; // ID del legajo que absorbió a este (si vigente = false por acumulación)
+    expediente_destino_id: number; // ID del legajo que absorbió a este (si vigente = false por acumulación)
+
+    @ManyToOne(() => Organismo, { eager: true })
+    @JoinColumn({
+        name: 'organismo_carga_id',
+        referencedColumnName: 'id_organismo'
+    })
+    expediente_destino: ExpedientesEjecucion;
 
     // OBSERVACIONES E HISTORIAL
     @Column({
@@ -118,12 +133,6 @@ export class ExpedientesEjecucion {
         nullable: true
     })
     obs_historial_causa: string;
-
-    @Column({
-        type: 'boolean',
-        default: true
-    })
-    es_principal: boolean; // True para el expediente que define el cómputo actual
 
     // AUDITORÍA
     @Column({
@@ -169,7 +178,6 @@ export class ExpedientesEjecucion {
         default: false
     })
     eliminado: boolean;
-
 
     // RELACIÓN INVERSA CON CAUSAS
     @OneToMany(() => Causa, causa => causa.expediente_ejecucion)

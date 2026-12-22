@@ -50,7 +50,9 @@ export class CreateIngresosInternoDto {
     @IsInt({message: "numero_reingreso debe ser un número entero."})
     numero_reingreso: number;
    
-    @Length(1,50,{message: "prontuario_policial debe tener entre $constraint1 y $constraint2 caracteres."})
+    @IsOptional()
+    @IsString()
+    @MaxLength(50, {message: "prontuario_policial debe tener entre $constraint1 y $constraint2 caracteres."})
     prontuario_policial: string;
     
     @IsInt({message: "tipo_defensor_id debe ser un número entero."})

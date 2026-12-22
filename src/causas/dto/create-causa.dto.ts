@@ -1,5 +1,5 @@
 import { Transform } from "class-transformer";
-import { IsBoolean, IsDateString, IsInt, IsOptional, Length } from "class-validator";
+import { IsBoolean, IsDateString, IsInt, IsOptional, IsString, Length, MaxLength } from "class-validator";
 
 export class CreateCausaDto {
 
@@ -14,10 +14,25 @@ export class CreateCausaDto {
     @Length(1,10,{message: "prision_reclusion_id debe tener entre $constraint1 y $constraint2 caracteres."})
     prision_reclusion_id: string;
        
-    @Transform(({ value }) => value === '' ? undefined : value)
     @IsOptional()
-    @Length(1,50,{message: "expediente debe tener entre $constraint1 y $constraint2 caracteres."})
-    expediente: string;
+    @IsString()
+    @MaxLength(50, {message: "numero_gar debe tener entre $constraint1 y $constraint2 caracteres."})
+    expediente: string; //numero GAR
+
+    @IsOptional()
+    @IsString()
+    @MaxLength(50, {message: "numero_juicio debe tener entre $constraint1 y $constraint2 caracteres."})
+    numero_juicio: string;
+
+    @IsOptional()
+    @IsString()
+    @MaxLength(50, {message: "numero_impugnacion debe tener entre $constraint1 y $constraint2 caracteres."})
+    numero_impugnacion: string;
+
+    @IsOptional()
+    @IsString()
+    @MaxLength(50, {message: "numero_juvenil debe tener entre $constraint1 y $constraint2 caracteres."})
+    numero_juvenil: string;
 
     @IsInt({message: "tipo_delito_id debe ser un número entero."})
     tipo_delito_id: number;
@@ -33,12 +48,15 @@ export class CreateCausaDto {
 
     @Length(1,10,{message: "otro_juzgado_id debe tener entre $constraint1 y $constraint2 caracteres."})
     otro_juzgado_id: string;
-       
+    
+    @Transform(({ value }) => value === '' ? undefined : value)
+    @IsOptional()
+    @Length(1,1500,{message: "detalle_juzgado debe tener entre $constraint1 y $constraint2 caracteres."})
+    detalle_juzgado: string;
+
     @Length(1,10,{message: "reincidencia_id debe tener entre $constraint1 y $constraint2 caracteres."})
     reincidencia_id: string;
 
-    @IsDateString()
-    @Transform(({ value }) => value.split('T')[0])
     fecha_ultima_detencion: Date;
 
     tiene_computo: boolean;
