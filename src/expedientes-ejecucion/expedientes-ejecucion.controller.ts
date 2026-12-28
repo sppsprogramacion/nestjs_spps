@@ -21,7 +21,7 @@ export class ExpedientesEjecucionController {
   }  
 
   //BUSCAR  XID INGRESO
-  @Get('buscar-xingreso')  
+  @Get('lista-xingreso')  
   @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
   async findXIngreso(
     @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
@@ -88,9 +88,16 @@ export class ExpedientesEjecucionController {
 
   
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateExpedientesEjecucionDto: UpdateExpedientesEjecucionDto) {
-    return this.expedientesEjecucionService.update(+id, updateExpedientesEjecucionDto);
+  @Put(':id')
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  update(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Param('id', ParseIntPipe) id: string, 
+    @Body() dataDto: UpdateExpedientesEjecucionDto
+  ) {
+    
+    return this.expedientesEjecucionService.update(+id, dataDto, user);
   }
+    
 
 }
