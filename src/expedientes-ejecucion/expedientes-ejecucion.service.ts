@@ -74,7 +74,7 @@ export class ExpedientesEjecucionService {
   //FIN NUEVO........................................
 
   //BUSCAR  X INGRESO
-  async findXIngreso(idIngreso: number) { 
+  async listaXIngreso(idIngreso: number) { 
     const expedientes = await this.expedienteEjecucionRepository.find(
       {        
         where: [
@@ -115,60 +115,27 @@ export class ExpedientesEjecucionService {
               });
   
               if (!dataExpediente) throw new NotFoundException("El expediente consultado no existe.");
-              
-              // -----------------------------------
-              // CONTROLAR INGRESO DEL INERNO
-              // -----------------------------------
-              const ingresoInterno = await ingresoInternoManagerRepository.findOneBy({id_ingreso_interno: dataExpediente.ingreso_interno_id}); 
-              if (!ingresoInterno) throw new NotFoundException("El interno no tiene un ingreso actual en una dependencia.");
-              if (ingresoInterno.eliminado) throw new NotFoundException("El ingreso del interno no es válido o no existe.");
-              if (ingresoInterno.esta_liberado) throw new NotFoundException("El interno se encuentra liberado en este ingreso.");
-          
-              if(ingresoInterno.organismo_alojamiento_id != usuario.organismo_id) 
-                throw new NotFoundException("El interno no se encuentra alojado en la unidad del usuario");
+                           
       
               // ----------------------------------
               // BUSCAR CAUSA
               // ----------------------------------
-              const dataCausa = await causaManagerRepository.findOne({
+              const listaCausas = await causaManagerRepository.find({
                   where: {
-                      id_causa: idCausa
+                      expediente_ejecucion_id: idExpediente
                   }
               });
   
-              if (!dataCausa) throw new NotFoundException("La causa solicitada no existe.");
-  
-              
-              // ----------------------------------
-              // MODIFICACION DATOS DE LA CAUSA
-              // ----------------------------------    
-              const causaActualizada = await causaManagerRepository.update(
-                  { id_causa: idCausa },
-                  { expediente_ejecucion_id : idExpediente }
-              );
-  
-              // ----------------------------------
-              // REGISTRAR CAMBIO
-              // ----------------------------------
-              
-              let dataObs = dataExpediente.obs_historial_causa + " // AGREGAR CAUSA: ID_CAUSA: " + idCausa + " fecha: " + fecha_actual;
-              
-              const expedienteActualizado = await expedienteManagerRepository.update(
-                  { id_expediente_ejecucion: idExpediente },
-                  { obs_historial_causa : dataObs }
-              );
-  
-              return causaActualizada;
+              return listaCausas;
           }
       );
     } catch (error) {
 
-      this.handleDBErrors(error);
-      
+      this.handleDBErrors(error);      
 
     }
   }
-  //finLISTA CAUSAS  X EXPEDIENTE................................................
+  //fin LISTA CAUSAS  X EXPEDIENTE................................................
 
   //BUSCAR  XID
   async findOne(id: number) {

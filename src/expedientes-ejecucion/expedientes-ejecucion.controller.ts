@@ -20,7 +20,7 @@ export class ExpedientesEjecucionController {
     return this.expedientesEjecucionService.create(data, user);
   }  
 
-  //BUSCAR  XID INGRESO
+  //LISTA  XID INGRESO
   @Get('lista-xingreso')  
   @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
   async findXIngreso(
@@ -29,11 +29,24 @@ export class ExpedientesEjecucionController {
     
   ) {    
     
-    return this.expedientesEjecucionService.findXIngreso(+id_ingreso);
+    return this.expedientesEjecucionService.listaXIngreso(+id_ingreso);
   }
-  //FIN BUSCAR  XID INGRESO....................................................
+  //FIN LISTA  XID INGRESO....................................................
 
-  //BUSCAR  XID CAUSA
+  //LISTA  XID EXPEDIENTE
+  @Get('lista-causas-xexpediente')  
+  @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
+  async listaCausasXExpediente(
+    @GetUser("usuario") user: Usuario, //decorador  personalizado obtiene Usuario de la ruta donde esta autenticado
+    @Query('id_expediente', ParseIntPipe) id_expediente: string
+    
+  ) {    
+    
+    return this.expedientesEjecucionService.listaCausasXExpediente(+id_expediente);
+  }
+  //FIN LISTA CAUSAS XID EXPEDIENTE....................................................
+
+  //BUSCAR  XID EXPEDIENTE
     @Get('buscar-xexpediente')  
     @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
     async findXCausa(
@@ -44,7 +57,7 @@ export class ExpedientesEjecucionController {
         
       return this.expedientesEjecucionService.findOne(+id_expediente);
     }
-    //FIN BUSCAR  XID CAUSA....................................................
+    //FIN BUSCAR  XID EXPEDIENTE....................................................
   
     @Get(':id')
     @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
@@ -87,7 +100,7 @@ export class ExpedientesEjecucionController {
   //FIN QUITAR CAUSA.................................
 
   
-
+  //EDITAR EXPEDIENTE
   @Put(':id')
   @Auth(ValidRoles.judicialOperador, ValidRoles.judicialAdmin)
   update(
@@ -98,6 +111,7 @@ export class ExpedientesEjecucionController {
     
     return this.expedientesEjecucionService.update(+id, dataDto, user);
   }
-    
+  //FIN EDITAR EXPEDIENTE............................................
+  //......................................................................  
 
 }
