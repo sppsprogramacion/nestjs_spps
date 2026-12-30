@@ -1,5 +1,5 @@
 import { Transform } from "class-transformer";
-import { IsBoolean, IsDateString, IsInt, Length } from "class-validator";
+import { IsBoolean, IsDateString, IsInt, IsOptional, IsString, Length, MaxLength } from "class-validator";
 
 
 
@@ -46,7 +46,9 @@ export class CreateExpedienteEjecucionDto {
 
     legajo_destino_id: number; 
     
-    @Length(1,1500,{message: "observaciones debe tener entre $constraint1 y $constraint2 caracteres."})
+    @IsOptional()
+    @IsString()
+    @MaxLength(20, {message: "observaciones debe tener $constraint1 caracteres."})
     observaciones: string;
    
     obs_historial_causa: string;

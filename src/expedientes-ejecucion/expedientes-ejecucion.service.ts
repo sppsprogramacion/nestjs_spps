@@ -49,7 +49,18 @@ export class ExpedientesEjecucionService {
       
           if(ingresoInterno.organismo_alojamiento_id != usuario.organismo_id) 
             throw new NotFoundException("El interno no se encuentra alojado en la unidad del usuario");
-    
+          
+          // -----------------------------------
+          // ESTABLECER LOS OTROS EXPEDIENTES COMO NO PRINCIPALES
+          // -----------------------------------
+          if(data.es_principal == true ){
+
+            const resultado = await expedienteManagerRepository.update(
+                { ingreso_interno_id: data.ingreso_interno_id },
+                { es_principal: false }
+            );
+              
+          }
 
           // -----------------------------------
           // GUARDAR EXPEDIENTE
